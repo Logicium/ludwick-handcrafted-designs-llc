@@ -1,0 +1,14 @@
+// =========================================================================
+// elevate.scss — the shared premium layer.
+//
+// Loaded AFTER each template's themes.scss so same-specificity rules here
+// win the cascade. One partial per theme under ./elevate/; each carries
+// that theme's full identity (signature layouts for style '1' on every
+// axis, plus polish for styles 2-n). _global runs first.
+// =========================================================================
+@use './elevate/global';
+@use './elevate/atlas';
+@use './elevate/studio';
+@use './elevate/heritage';
+@use './elevate/vibrant';
+@use './elevate/ironwood';

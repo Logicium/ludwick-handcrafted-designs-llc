@@ -1,0 +1,186 @@
+// =========================================================================
+// _core.scss — shared Sass toolkit for every Archetype stylesheet.
+// Emits no CSS on its own. `@use` it from base.scss / elevate.scss /
+// template themes.scss files:
+//
+//   @use '../../../archetype-shared/src/styles/core' as *;   (from a template)
+//   @use './core' as *;                                      (from shared)
+// =========================================================================
+
+@use 'sass:map';
+@use 'sass:math';
+
+// ── Breakpoints ──────────────────────────────────────────────────────────
+$breakpoints: (
+  'sm': 560px,
+  'md': 760px,
+  'lg': 1024px,
+  'xl': 1280px,
+);
+
+/// Max-width media query. `@include below('md') { … }`
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Min-width media query. `@include above('md') { … }`
+@mixin above($name) {
+  @media (min-width: map.get($breakpoints, $name) + 1px) {
+    @content;
+  }
+}
+
+// ── Scoping helpers ──────────────────────────────────────────────────────
+
+/// Scope a block to one or more themes at the html level.
+/// `@include theme(atlas) { .ap-btn { … } }` → `[data-theme='atlas'] .ap-btn`
+@mixin theme($names...) {
+  @each $n in $names {
+    [data-theme='#{$n}'] {
+      @content;
+    }
+  }
+}
+
+/// Scope a block to bold-energy swatches (the Bold color category).
+@mixin bold-energy {
+  [data-swatch-energy='bold'] {
+    @content;
+  }
+}
+
+// ── Typography ───────────────────────────────────────────────────────────
+
+/// Monospaced micro-label: the uppercase tracked metadata voice.
+@mixin mono-label($size: 0.7rem, $tracking: 0.18em) {
+  font-family: var(--ap-font-mono);
+  font-size: $size;
+  font-weight: 500;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/// Display type: big, tight, balanced.
+@mixin display($min: 2.8rem, $vw: 7vw, $max: 5.5rem, $lh: 0.98) {
+  font-size: clamp(#{$min}, #{$vw}, #{$max});
+  line-height: $lh;
+  text-wrap: balance;
+}
+
+/// Tabular numerals for ledgers, hours, prices.
+@mixin tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+// ── Structure ────────────────────────────────────────────────────────────
+
+/// Hairline rule on the given sides. `@include hairline(top, bottom);`
+@mixin hairline($sides...) {
+  @each $side in $sides {
+    border-#{$side}: 1px solid var(--ap-line);
+  }
+}
+
+/// Full hairline frame.
+@mixin frame {
+  border: 1px solid var(--ap-line);
+}
+
+// ── Texture ──────────────────────────────────────────────────────────────
+
+/// Dither field: a fine checkerboard of ink that reads as print texture.
+/// Apply to a ::before/::after overlay; pass the ink strength.
+@mixin dither($opacity: 0.05, $cell: 3px) {
+  background-image: repeating-conic-gradient(
+    var(--ap-ink) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: $cell $cell;
+  opacity: $opacity;
+  pointer-events: none;
+}
+
+/// Soft vertical fade mask, for letting a texture dissolve.
+@mixin fade-mask($direction: to bottom) {
+  -webkit-mask-image: linear-gradient(#{$direction}, black, transparent);
+  mask-image: linear-gradient(#{$direction}, black, transparent);
+}
+
+// ── Hero reset ───────────────────────────────────────────────────────────
+
+/// Template themes.scss files still carry per-archetype hero "costumes"
+/// (`[data-theme=x][data-archetype=y] .ap-hero__…`) at (0,3,0). A theme
+/// partial's signature hero uses `.ap-hero .ap-hero__…` at the same weight
+/// and wins by source order, but only for the properties it sets. This
+/// mixin re-asserts everything a costume can touch so no white titles,
+/// viewport-wide grids or scrims survive under a signature layout.
+@mixin hero-reset {
+  .ap-hero {
+    min-height: 0;
+    background-image: none;
+    isolation: auto;
+  }
+  .ap-hero .ap-hero__inner {
+    width: 100%;
+    max-width: var(--ap-container, 1200px);
+    margin: 0 auto;
+    padding-left: clamp(1rem, 4vw, 2.5rem);
+    padding-right: clamp(1rem, 4vw, 2.5rem);
+    height: auto;
+    min-height: 0;
+    isolation: auto;
+    grid-template-areas: none;
+  }
+  .ap-hero .ap-hero__inner::before,
+  .ap-hero .ap-hero__inner::after { content: none; }
+  .ap-hero .ap-hero__content {
+    position: static;
+    text-align: left;
+    align-items: stretch;
+    justify-self: auto;
+    align-self: auto;
+    max-width: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    text-shadow: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .ap-hero .ap-hero__content::before,
+  .ap-hero .ap-hero__content::after { content: none; }
+  .ap-hero .ap-hero__media {
+    position: relative;
+    inset: auto;
+    height: auto;
+    filter: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .ap-hero .ap-hero__media::before,
+  .ap-hero .ap-hero__media::after { content: none; }
+  .ap-hero .ap-hero__media img { filter: none; box-shadow: none; }
+  .ap-hero .ap-hero__eyebrow,
+  .ap-hero .ap-hero__title,
+  .ap-hero .ap-hero__subtitle { color: var(--ap-ink); text-shadow: none; text-align: left; }
+  .ap-hero .ap-hero__subtitle { color: var(--ap-ink-muted); }
+  .ap-hero .ap-hero__ctas { justify-content: flex-start; }
+  .ap-hero .ap-hero__ctas .ap-btn:not(.ap-btn--ghost) {
+    text-shadow: none;
+    background: var(--ap-ink);
+    color: var(--ap-surface);
+    border-color: var(--ap-ink);
+  }
+  .ap-hero .ap-hero__ctas .ap-btn--ghost {
+    text-shadow: none;
+    background: transparent;
+    color: var(--ap-ink);
+    border-color: var(--ap-ink);
+  }
+  .ap-hero .ap-hero__deco { display: none; }
+}
