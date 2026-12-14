@@ -1,8 +1,215 @@
 {
-  "brand": "Keystone Works",
-  "tagline": "Auto · Welding · Build",
-  "blurb": "Diesel and gas repair, structural welding, and small commercial build-outs from one shop on Industrial Way.",
+  "_generated": "2026-12-14T23:15:40.601Z",
+  "archetype": "keystone",
+  "brand": "Ludwick Handcrafted Designs LLC",
+  "tagline": "Great ideas deserve to be made.",
+  "blurb": "From our workshop to your world. Original artwork and custom creations, handcrafted with care and made to order by LHD.",
   "theme": "ironwood",
-  "swatch": "ultramarine-light",
-  "variant": "portfolio"
+  "swatch": "pine-dark",
+  "variant": "portfolio",
+  "contact": {
+    "address": "Serving Trinidad, Colorado, and surrounding communities. Mobile installations, local delivery, and shipping available.",
+    "phone": "3603886490",
+    "email": "ludwickhandcrafted@gmail.com",
+    "mapEmbedUrl": ""
+  },
+  "story": {
+    "title": "Ludwick Handcrafted, bringing years of design experience and artistic expertise to the Trinidad area.",
+    "paragraphs": [
+      "From our workshop to your world.\n\nLudwick Handcrafted Designs is a family-run creative workshop serving Trinidad, Colorado, and surrounding communities. Founded by artist and designer Craig Ludwick, LHD brings together original artwork, hands-on craftsmanship, and modern tools to turn ideas into things you can wear, use, give, and keep.",
+      "We create custom hats and apparel, laser-engraved pieces, 3D-printed creations, and vinyl graphics. Our custom work is made to order, with personal attention to the design, materials, production, and finishing details that make each project yours.",
+      "When you work with LHD, you’re working directly with the people behind the design and the finished piece. Whether you’re outfitting your business, creating a meaningful gift, or bringing an unusual idea to life, we’ll help you explore the possibilities and make something you’re proud to share.",
+      "We offer local delivery, mobile installations, and shipping, making it easy to work with our home-based workshop wherever you are.\n\nGood ideas deserve to be made. Let’s make yours."
+    ],
+    "facts": [
+      {
+        "label": "Artist-led, family-run:",
+        "value": "Original artwork and personal service from our family workshop."
+      },
+      {
+        "label": "Handcrafted to rrder:",
+        "value": "Custom pieces created with care, from design through finishing."
+      },
+      {
+        "label": "Serving Trinidad and Beyond:",
+        "value": "Local delivery, mobile installations, and shipping available."
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "quote": "",
+      "author": "",
+      "source": "Google"
+    },
+    {
+      "quote": "",
+      "author": "",
+      "source": "Yelp"
+    },
+    {
+      "quote": "",
+      "author": "",
+      "source": ""
+    }
+  ],
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/ludwickhandcrafted/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/profile.php?id=61567128097972"
+    }
+  ],
+  "photos": {
+    "hero": {
+      "src": "/photos/hero.jpg",
+      "alt": "",
+      "caption": ""
+    },
+    "about": {
+      "src": "/photos/about.jpg",
+      "alt": "",
+      "caption": ""
+    },
+    "gallery": [
+      {
+        "src": "/photos/gallery-01.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-02.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-03.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-04.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-05.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-06.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-07.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/photos/gallery-08.jpg",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  },
+  "emergencyAvailable": false,
+  "services": [
+    {
+      "name": "Custom Patch Hats",
+      "description": "Standard hat with one custom engraved leatherette patch using your supplied artwork.",
+      "price": "$30",
+      "icon": "🔧"
+    },
+    {
+      "name": "Custom T-Shirts",
+      "description": "Standard T-shirt personalized with your artwork in one print location.",
+      "price": "$25",
+      "icon": "⚙"
+    },
+    {
+      "name": "Custom Hoodies",
+      "description": "Standard hoodie customized with your design in one print location.",
+      "price": "$45",
+      "icon": "🛠"
+    },
+    {
+      "name": "Vinyl Decals & Lettering",
+      "description": "Custom cut-vinyl decals and lettering, priced by size, detail, colors, and quantity.",
+      "price": "$25 minimum order",
+      "icon": "⚡"
+    },
+    {
+      "name": "Vehicle Lettering",
+      "description": "Simple two-door business lettering, including basic layout and local installation.",
+      "price": "Starting at $350 per vehicle (see fleet discount)",
+      "icon": "🔧"
+    },
+    {
+      "name": "Storefront and Window Graphics",
+      "description": "Simple business-name, hours, or contact graphics for your storefront, including local installation.",
+      "price": "From $175",
+      "icon": "🔧"
+    },
+    {
+      "name": "Personalized Gifts",
+      "description": "Standard ornaments with simple name or date personalization. Other engraved items priced individually.",
+      "price": "From $15",
+      "icon": "🔧"
+    },
+    {
+      "name": "Graphic Design",
+      "description": "Custom marketing layouts, promotional graphics, and artwork preparation.",
+      "price": "$75 an hour",
+      "icon": "🔧"
+    },
+    {
+      "name": "Logo Design",
+      "description": "Two initial concepts, refinement of one direction, two revision rounds, and final files.",
+      "price": "$600",
+      "icon": "🔧"
+    },
+    {
+      "name": "Custom Illustration",
+      "description": "Original artwork created for your brand, merchandise, or personal project.",
+      "price": "Starting at $250",
+      "icon": "🔧"
+    },
+    {
+      "name": "3D Printing ",
+      "description": "Custom printed pieces priced by materials, print time, and finishing. Original modeling quoted separately.",
+      "price": "$20 Minimum Order",
+      "icon": "🔧"
+    },
+    {
+      "name": "Business Launch",
+      "description": "Give your business a coordinated first impression with custom logo design, branded shirts and hats, vehicle lettering, and marketing essentials prepared for your launch.",
+      "price": "Starting at $1500",
+      "icon": "🔧"
+    },
+    {
+      "name": "Business Builder",
+      "description": "Equip your crew and strengthen your presence with a complete brand identity, custom apparel, two lettered vehicles, and a coordinated marketing launch kit.",
+      "price": "Starting at $3000",
+      "icon": "🔧"
+    }
+  ],
+  "capabilities": [
+    {
+      "label": "Years in business",
+      "value": "Since 2012"
+    },
+    {
+      "label": "Service radius",
+      "value": "Serving the greater Southern Colorado area as well as Northern New mexico."
+    },
+    {
+      "label": "",
+      "value": ""
+    }
+  ]
 }
